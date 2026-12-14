@@ -2,15 +2,58 @@
 <html>
 <head>
    <title>Quizly</title>
+   <link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
    <style>
       body {
-         background-color: blanchedalmond;
-         
+         background-color: tomato;
+         color: whitesmoke;
+         text-align: center;
       }
+      h1 {
+            font-family: 'Luckiest Guy', cursive;
+            font-size: 450%;
+            -webkit-text-stroke: 2px black;
+            text-shadow: 4px 4px 4px #000;
+        }
+
+        .desc {
+            font-family: 'Nunito', sans-serif;
+            font-weight: 700;
+            font-size: 150%;
+            color: #493b30;
+            margin-top: -10px;
+        }
+
+        button {
+         font-family: "Luckiest Guy", cursive;
+         font-size: 24px;
+         color: white;
+         background: orange;
+         padding: 16px 30px;
+         border: 3px solid black;
+         border-radius: 12px;
+         text-decoration: none;
+         box-shadow: 5px 5px 0 black;
+         transition: 0.15s;
+        }
+
+        button:hover {
+         transform: translate(-3px, -3px);
+         box-shadow: 8px 8px 0 black;
+        }
+
+        img {
+            display: block;
+            margin: 20px auto;
+         }
    </style>
 </head>
 <body>
    <h1>Quizly</h1>
-   <p>Solve Quizzes, thats about all.</p>
+   <h2 class="desc";>Solve Quizzes, thats about all.</h2>
+   <img src="img/wnj.png" width="400px" height="auto"/>
+   <button>Start as Guest</button>
+   <h5 style="color: lightgray; font-family: 'Nunito'">(we dont want to deal with credentials)</h5>
 </body>
 </html>
