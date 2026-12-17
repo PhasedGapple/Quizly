@@ -219,7 +219,34 @@
 
             document.getElementById("avHat").innerHTML=hats[avatarDataData.hat];S
         }
+            function changeAvatar(type,dir){
+  if(type==="color")
+    avatarData.color=(avatarData.color+dir+colors.length)%colors.length;
 
+  if(type==="hat")
+    avatarData.hat=(avatarData.hat+dir+hats.length)%hats.length;
+
+  if(type==="eyes" || type==="mouth"){
+    let parts=avatarData.facecosmetic.split("|");
+    let i=type==="eyes"?0:1;
+    let max=type==="eyes"?eyeStyles.length:mouths.length;
+    parts[i]=(Number(parts[i])+dir+max)%max;
+    avatarData.facecosmetic=parts.join("|");
+  }
+
+  updateAvatar();
+}
+
+function randomAvatar(){
+  avatarData.color=Math.floor(Math.random()*colors.length);
+  avatarData.hat=Math.floor(Math.random()*hats.length);
+  avatarData.facecosmetic=
+    Math.floor(Math.random()*eyeStyles.length)+"|"+
+    Math.floor(Math.random()*mouths.length);
+  updateAvatar();
+}
+
+updateAvatar();
         
     </script>
 </body>
