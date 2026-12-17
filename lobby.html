@@ -211,11 +211,13 @@
             const
             [eye,mouth]=avatarData.facecosmetic.split("|");
 
-            document.getElementyById("avHead").setAtrribute(
-            "fill",colors[avatarData.color]);
+            document.getElementyById("avHead").setAtrribute("fill",colors[avatarData.color]);
 
             document.getElementById("avEyes").innerHTML=eyeStyles[eye];
-        
+
+            document.getElementById("avMouth").setAttribute("d",mouths[mouth]);
+
+            document.getElementById("avHat").innerHTML=hats[avatarDataData.hat];S
         }
 
         
