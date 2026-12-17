@@ -39,6 +39,15 @@
             width:95px;
             font-weight:bold;
         }
+        #randomeAvatar {
+            position:absolute;
+            margin-left:115px;
+            margin-top:175px;
+            background:darkred;
+            border:0;
+            font-size:25px;
+            cursor:pointer;
+        }
         input{
             width:220px;
             height:40px;
@@ -64,7 +73,7 @@
             text-align: center;
        
         }
-        .button-class{
+        button{
             font-family: "Luckiest Guy", cursive;
          font-size: 16px;
          color: white;
@@ -76,7 +85,7 @@
          box-shadow: 5px 5px 0 black;
          transition: 0.15s;
         }
-        .button-class:hover{
+        button{
             background: darkred;
             transform:translateY(3px);
             box-shadow:2px 2px 0 black;
@@ -106,17 +115,28 @@
         
 </form>
 <body>
+    <div id="avatarPicker">
+        <button id="randomeAvatar" onclick="randomeAvatar()">🎲</button>
+        <svg ViewBox="0 0 200 200">
+            <circle id="avHead" cx="100" 
+            cy="105" 
+            r="55
+            fill="#777
+            stroke="#111"
+            stroke-width="7"/>
+            
+        </svg>
+    </div>
     <div id="avatarPicker">  
          <h2>avatar editor:</h2>
-         <div class="avatarRow">
-            <button
-            onclick="changeAvatar('color',-1)"></button>
-            <span>Skin Color</span>
-            <button onclick="changeAvatar('color',1)"></button>
+          <div class-="avatarRow">
+          <button onclick="changeAvatar('skin color',-1)"></button>
+          <span>Skin Color</span>
+          <button onclick="changeAvatar('skin color',1)"></button>
     </div>
-    <div class="avatarRow">
-        <button onclick="changeAvatar('eyes',-1)"></button>
-        <span>Eyes</span>
+     <div class-="avatarRow">
+          <button onclick="changeAvatar('eyes',-1)"></button>
+          <span>Eyes</span>
           <button onclick="changeAvatar('eyes',1)"></button>
     </div>
     <div class-="avatarRow">
@@ -124,10 +144,10 @@
           <span>Mouth</span>
           <button onclick="changeAvatar('mouth',1)"></button>
     </div>
-    <div class="avatarRow">
-        <button onclick="changeAvatar('hat',-1)"></button>
-        <span>Hat</span>
-        <button onclick="changeAvatar('hat',1)"></button>
+     <div class-="avatarRow">
+          <button onclick="changeAvatar('hat',-1)"></button>
+          <span>Hat</span>
+          <button onclick="changeAvatar('hat',1)"></button>
     </div>
     </div>
 </body>
