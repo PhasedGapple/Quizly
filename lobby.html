@@ -14,7 +14,31 @@
             color:white;
             font-family:arial;
         }
-
+        #avatarPicker svg {
+            width:180px;
+            height:180px;
+            display:block;
+            margin:auto;
+        }
+        .avatarRow {
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            gap:22px;
+            margin:8px;
+        }
+        .avatarRow button{
+            background:rgb(170, 5, 5);
+            border:0;
+            color:white;
+            font-size:32px;
+            font-weight:bold;
+            cursor:pointer
+        }
+        .avaterRow span{
+            width:95px;
+            font-weight:bold;
+        }
         input{
             width:220px;
             height:40px;
@@ -82,8 +106,14 @@
         
 </form>
 <body>
-    <h2>skin editor:</h2>
     <div id="avatarPicker">  
+         <h2>avatar editor:</h2>
+         <div class="avatarRow">
+            <button
+            onclick="changeAvatar('color',-1)"></button>
+            <span>Skin Color</span>
+            <button onclick="changeAvatar('color',1)"></button>
     </div>
+    
 </body>
 </html>
