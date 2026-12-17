@@ -104,145 +104,154 @@
         <a href="ppl.html" class="button-class">
             Lock in
         </a>
-</form>
-    <h2>username : </h2>
-    
+</form>  
 </body>
-<form>
-    <input
-    style="font-size:25px;" type="text"
-        type="name" />
-        
-</form>
 <body>
     <div id="avatarPicker">
-        <button id="randomeAvatar" onclick="randomeAvatar()">🎲</button>
-        <svg ViewBox="0 0 200 200">
-            <circle id="avHead" 
-            cx="100" 
-            cy="105" 
-            r="55
-            fill="#777
-            stroke="#111"
-            stroke-width="7"/>
-        <g id="avEyes"
-            fill="none"
-            stroke="#111"
-            stroke-width="5">
-                <circle
-                cx="78"
-                cy="96"
-                r="9" />
-                <circle
-                cx="122"
-                cy="96"
-                r="9" />
-        </g>
-        <path id="avMouth"
-            d="M85 130 Q100 145 115 130"
-            fill="none"
-            stroke="#111"
-            stroke-width="5"/>
-            <g id="avHat"></g>
-        </svg>
-    </div>
-    <div id="avatarPicker">  
-         <h2>avatar editor:</h2>
-          <div class-="avatarRow">
-          <button onclick="changeAvatar('skin color',-1)"></button>
-          <span>Skin Color</span>
-          <button onclick="changeAvatar('skin color',1)"></button>
-    </div>
-     <div class-="avatarRow">
-          <button onclick="changeAvatar('eyes',-1)"></button>
-          <span>Eyes</span>
-          <button onclick="changeAvatar('eyes',1)"></button>
-    </div>
-    <div class-="avatarRow">
-          <button onclick="changeAvatar('mouth',-1)"></button>
-          <span>Mouth</span>
-          <button onclick="changeAvatar('mouth',1)"></button>
-    </div>
-     <div class-="avatarRow">
-          <button onclick="changeAvatar('hat',-1)"></button>
-          <span>Hat</span>
-          <button onclick="changeAvatar('hat',1)"></button>
-    </div>
-    </div>
+
+  <!-- Username -->
+  <h3>USERNAME:</h3>
+  <input type="text" id="username" placeholder="Enter username">
+
+  <!-- Avatar preview -->
+  <div class="avatarPreview">
+
+    <svg viewBox="0 0 200 200" id="avatar">
+      <!-- Head -->
+      <circle id="avHead" cx="100" cy="105" r="65" fill="#b83232"/>
+
+      <!-- Hat -->
+      <g id="avHat"></g>
+
+      <!-- Eyes -->
+      <g id="avEyes">
+        <circle cx="80" cy="100" r="7" fill="#111"/>
+        <circle cx="120" cy="100" r="7" fill="#111"/>
+      </g>
+
+      <!-- Mouth -->
+      <g id="avMouth">
+        <path d="M85 130 Q100 145 115 130"
+          fill="none" stroke="#111" stroke-width="4"
+          stroke-linecap="round"/>
+      </g>
+    </svg>
+
+    <!-- Random avatar -->
+    <button onclick="randomAvatar()" class="diceButton">
+      🎲
+    </button>
+
+  </div>
+
+  <!-- Avatar editor -->
+  <h3>AVATAR EDITOR:</h3>
+
+  <div class="avatarRow">
+    <button onclick="changeAvatar('color', -1)">❮</button>
+    <span>Skin Color</span>
+    <button onclick="changeAvatar('color', 1)">❯</button>
+  </div>
+
+  <div class="avatarRow">
+    <button onclick="changeAvatar('eyes', -1)">❮</button>
+    <span>Eyes</span>
+    <button onclick="changeAvatar('eyes', 1)">❯</button>
+  </div>
+
+  <div class="avatarRow">
+    <button onclick="changeAvatar('mouth', -1)">❮</button>
+    <span>Mouth</span>
+    <button onclick="changeAvatar('mouth', 1)">❯</button>
+  </div>
+
+  <div class="avatarRow">
+    <button onclick="changeAvatar('hat', -1)">❮</button>
+    <span>Hat</span>
+    <button onclick="changeAvatar('hat', 1)">❯</button>
+  </div>
+
+</div>
     <script>
         class Avatars {
-            constructor(){
-        this.hat=0;
-        this.headshape="round";
-        this.facecosmetic="0|0";
-        this.color="0";
-        this.item="none";
-            }
-        }
-
-        const avatarData=new Avatars();
-        
-        const
-        colors=["#777777","#f5bd86","#ffaaaa","#ffe066","#79d9a1","#77bbff","#c99cff","#ffffff"];
-        const eyeStyles=[
-        '<circle cx="78" cy="96" r="9"/><circle cx="122" cy="96" r="9"/>',
-        '<path d="M68 100 Q78 83 88 100 M112 100 Q122 83 132 100"/>',
-        '<circle cx="78" cy="96" r="12"/><circle cx="122" cy="96" r="12"/>',
-        '<path d="M68 95 L88 102 M112 102 L132 95"/>',
-        '<path d="M68 98 Q78 110 88 98 M112 98 Q122 110 132 98"/>'
-        ];
-        const mouths=[
-        'M85 130 Q100 145 115 130',
-        'M85 125 Q100 155 115 125',
-        'M85 140 Q100 120 115 140',
-        'M85 135 L115 135',
-        'M85 130 Q92 142 100 130 Q108 142 115 130'
-        ];
-
-        const hats=[
-        '',
-        '<path d="M45 65 Q45 15 100 15 Q155 15 155 65Z" fill="#e53935" stroke="#111" stroke-width="6"/><path d="M40 65 Q100 50 165 70" fill="none" stroke="#111" stroke-width="6"/>',
-        '<path d="M45 65 L35 30 L72 48 L100 5 L128 48 L165 30 L155 65Z" fill="gold" stroke="#111" stroke-width="5"/>',
-        '<path d="M75 65 Q45 5 65 5 Q90 5 90 65 M110 65 Q110 5 135 5 Q155 5 125 65" fill="pink" stroke="#111" stroke-width="5"/>',
-        '<path d="M100 0 L65 65 L145 65Z" fill="#663399" stroke="#111" stroke-width="5"/><path d="M35 68 Q100 48 165 68" fill="none" stroke="#111" stroke-width="6"/>',
-        '<path d="M45 65 Q45 20 100 20 Q155 20 155 65Z" fill="#2980b9" stroke="#111" stroke-width="5"/>'
-        ];
-        function updateAvatar(){
-            const
-            [eye,mouth]=avatarData.facecosmetic.split("|");
-
-            document.getElementyById("avHead").setAtrribute("fill",colors[avatarData.color]);
-
-            document.getElementById("avEyes").innerHTML=eyeStyles[eye];
-
-            document.getElementById("avMouth").setAttribute("d",mouths[mouth]);
-
-            document.getElementById("avHat").innerHTML=hats[avatarDataData.hat];S
-        }
-            function changeAvatar(type,dir){
-  if(type==="color")
-    avatarData.color=(avatarData.color+dir+colors.length)%colors.length;
-
-  if(type==="hat")
-    avatarData.hat=(avatarData.hat+dir+hats.length)%hats.length;
-
-  if(type==="eyes" || type==="mouth"){
-    let parts=avatarData.facecosmetic.split("|");
-    let i=type==="eyes"?0:1;
-    let max=type==="eyes"?eyeStyles.length:mouths.length;
-    parts[i]=(Number(parts[i])+dir+max)%max;
-    avatarData.facecosmetic=parts.join("|");
+  constructor() {
+    this.color = 0;
+    this.eyes = 0;
+    this.mouth = 0;
+    this.hat = 0;
   }
+}
+
+const avatar = new Avatars();
+
+const colors = [
+  "#b83232",
+  "#f2c094",
+  "#e6a15c",
+  "#8d5524",
+  "#f5d6a0",
+  "#d9a7a7"
+];
+
+const eyeStyles = [
+  '<circle cx="80" cy="100" r="7" fill="#111"/><circle cx="120" cy="100" r="7" fill="#111"/>',
+  '<path d="M70 100 Q80 90 90 100 M110 100 Q120 90 130 100" fill="none" stroke="#111" stroke-width="4"/>',
+  '<circle cx="80" cy="100" r="9" fill="#fff" stroke="#111" stroke-width="3"/><circle cx="120" cy="100" r="9" fill="#fff" stroke="#111" stroke-width="3"/>'
+];
+
+const mouthStyles = [
+  '<path d="M85 130 Q100 145 115 130" fill="none" stroke="#111" stroke-width="4"/>',
+  '<path d="M85 135 L115 135" stroke="#111" stroke-width="4"/>',
+  '<ellipse cx="100" cy="135" rx="8" ry="12" fill="#111"/>'
+];
+
+const hatStyles = [
+  '',
+  '<path d="M55 65 L100 15 L145 65 Z" fill="#222"/>',
+  '<path d="M50 65 Q100 35 150 65 L150 75 L50 75 Z" fill="#2874c8"/>',
+  '<path d="M55 65 L145 65 L140 35 L60 35 Z" fill="#d4a017"/>'
+];
+
+function changeAvatar(type, direction) {
+  const options = {
+    color: colors,
+    eyes: eyeStyles,
+    mouth: mouthStyles,
+    hat: hatStyles
+  };
+
+  const property = type;
+  const list = options[property];
+
+  if (!list) return;
+
+  avatar[property] =
+    (avatar[property] + direction + list.length) % list.length;
 
   updateAvatar();
 }
 
-function randomAvatar(){
-  avatarData.color=Math.floor(Math.random()*colors.length);
-  avatarData.hat=Math.floor(Math.random()*hats.length);
-  avatarData.facecosmetic=
-    Math.floor(Math.random()*eyeStyles.length)+"|"+
-    Math.floor(Math.random()*mouths.length);
+function updateAvatar() {
+  document.getElementById("avHead").setAttribute(
+    "fill", colors[avatar.color]
+  );
+
+  document.getElementById("avEyes").innerHTML =
+    eyeStyles[avatar.eyes];
+
+  document.getElementById("avMouth").innerHTML =
+    mouthStyles[avatar.mouth];
+
+  document.getElementById("avHat").innerHTML =
+    hatStyles[avatar.hat];
+}
+
+function randomAvatar() {
+  avatar.color = Math.floor(Math.random() * colors.length);
+  avatar.eyes = Math.floor(Math.random() * eyeStyles.length);
+  avatar.mouth = Math.floor(Math.random() * mouthStyles.length);
+  avatar.hat = Math.floor(Math.random() * hatStyles.length);
+
   updateAvatar();
 }
 
