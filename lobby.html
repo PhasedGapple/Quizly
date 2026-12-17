@@ -169,5 +169,56 @@
           <button onclick="changeAvatar('hat',1)"></button>
     </div>
     </div>
+    <script>
+        class Avatars {
+            constructor(){
+        this.hat=0;
+        this.headshape="round";
+        this.facecosmetic="0|0";
+        this.color="0";
+        this.item="none";
+            }
+        }
+
+        const avatarData=new Avatars();
+        
+        const
+        colors=["#777777","#f5bd86","#ffaaaa","#ffe066","#79d9a1","#77bbff","#c99cff","#ffffff"];
+        const eyeStyles=[
+        '<circle cx="78" cy="96" r="9"/><circle cx="122" cy="96" r="9"/>',
+        '<path d="M68 100 Q78 83 88 100 M112 100 Q122 83 132 100"/>',
+        '<circle cx="78" cy="96" r="12"/><circle cx="122" cy="96" r="12"/>',
+        '<path d="M68 95 L88 102 M112 102 L132 95"/>',
+        '<path d="M68 98 Q78 110 88 98 M112 98 Q122 110 132 98"/>'
+        ];
+        const mouths=[
+        'M85 130 Q100 145 115 130',
+        'M85 125 Q100 155 115 125',
+        'M85 140 Q100 120 115 140',
+        'M85 135 L115 135',
+        'M85 130 Q92 142 100 130 Q108 142 115 130'
+        ];
+
+        const hats=[
+        '',
+        '<path d="M45 65 Q45 15 100 15 Q155 15 155 65Z" fill="#e53935" stroke="#111" stroke-width="6"/><path d="M40 65 Q100 50 165 70" fill="none" stroke="#111" stroke-width="6"/>',
+        '<path d="M45 65 L35 30 L72 48 L100 5 L128 48 L165 30 L155 65Z" fill="gold" stroke="#111" stroke-width="5"/>',
+        '<path d="M75 65 Q45 5 65 5 Q90 5 90 65 M110 65 Q110 5 135 5 Q155 5 125 65" fill="pink" stroke="#111" stroke-width="5"/>',
+        '<path d="M100 0 L65 65 L145 65Z" fill="#663399" stroke="#111" stroke-width="5"/><path d="M35 68 Q100 48 165 68" fill="none" stroke="#111" stroke-width="6"/>',
+        '<path d="M45 65 Q45 20 100 20 Q155 20 155 65Z" fill="#2980b9" stroke="#111" stroke-width="5"/>'
+        ];
+        function updateAvatar(){
+            const
+            [eye,mouth]=avatarData.facecosmetic.split("|");
+
+            document.getElementyById("avHead").setAtrribute(
+            "fill",colors[avatarData.color]);
+
+            document.getElementById("avEyes").innerHTML=eyeStyles[eye];
+        
+        }
+
+        
+    </script>
 </body>
 </html>
