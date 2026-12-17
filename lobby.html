@@ -118,13 +118,32 @@
     <div id="avatarPicker">
         <button id="randomeAvatar" onclick="randomeAvatar()">🎲</button>
         <svg ViewBox="0 0 200 200">
-            <circle id="avHead" cx="100" 
+            <circle id="avHead" 
+            cx="100" 
             cy="105" 
             r="55
             fill="#777
             stroke="#111"
             stroke-width="7"/>
-            
+        <g id="avEyes"
+            fill="none"
+            stroke="#111"
+            stroke-width="5">
+                <circle
+                cx="78"
+                cy="96"
+                r="9" />
+                <circle
+                cx="122"
+                cy="96"
+                r="9" />
+        </g>
+        <path id="avMouth"
+            d="M85 130 Q100 145 115 130"
+            fill="none"
+            stroke="#111"
+            stroke-width="5"/>
+            <g id="avHat"></g>
         </svg>
     </div>
     <div id="avatarPicker">  
