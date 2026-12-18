@@ -18,10 +18,61 @@
         }
         .pin {
             background:darkred;
+            display:inline-block;
+            padding:118px 35px;
+            border-radius:12px;
+            font-size:22px;
+        }
+        h2 {
+            margin-top: 35px;
+        }
+        #count {
+            font-size: 20px;
+        }
+        #players {
+            display: grid;
+            grid-template-columns: repeat(auto-fit,minimax(140px, 1fr));
+            gap:15px;
+            max-width:800px;
+            margin:30px auto;
+            padding:15px;
+        }
+        .player {
+            background:tomato;
+            padding:20px;
+            border-radius:12px;
+            font-size: 20px;
+            font-weight: bold;
+            animation: pop.3s ease;
+        }
+        .avatar {
+            font-size: 40px;
+            margin-bottom: 8px;
+        }
+        button {
+            background: darkred;
+            color: tomato;
+            border: none;
+            padding:15px 35px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        #keyframe pop {
+            from{ transform:scale(.7); opacity:0;}
+            to{transform: scale(1); opacity: 1;}
         }
        
     </style>
 </head>
 <body>
 </body>
+<header>QUIZ GAME 🕹️🎮</header>
+<div class="pin">
+    GAME PIN: <strong id="gameCode"></strong>
+</div>
+<h2>Waiting for player...</h2>
+<p id="count"></p>
+<button onclick="startGame()">START GAME🎮🕹️</button>
+<script></script>
 </html>
