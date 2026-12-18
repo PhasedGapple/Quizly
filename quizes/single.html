@@ -73,5 +73,24 @@ button:hover {
 </html>
 
 <script>
-    
+     async function getQuiz() {
+        const params = new URLSearchParams(window.location.search);
+        const quiz = params.get("quiz");
+
+        const response = await fetch("http://127.0.0.1:8080/api/v1/quizzes/get", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                name: quiz
+            })
+        });
+
+        const data = await response.json();
+
+        console.log(data);
+    }
+
+    getQuiz();
 </script>
