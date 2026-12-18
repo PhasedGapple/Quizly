@@ -74,5 +74,36 @@
 <h2>Waiting for player...</h2>
 <p id="count"></p>
 <button onclick="startGame()">START GAME🎮🕹️</button>
-<script></script>
+<script>
+    function generateGameCode () {
+        return Math.floor(100000 + Math.random() * 900000);
+    }
+    const gameCode= generateGameCode();
+
+    document.getElementById("gameCode").textContet =gameCode;
+
+    localStorage.setItem("gameCode" , gameCode);
+
+    let players=
+    JSON.parse(localStorage.getItem("players")) || [];
+
+    function renderPlayers () {
+        const container=
+        document.getElementById("player");
+        container.innerHTML = "";
+        player.forEach(player => {
+            const div= document.createElement("div");
+            div.className = "player";
+            const avatar=
+            document.createElement("div");
+            avatar.className="avatar";
+            avatar.textContent=player.avatar || "";
+            const name=document.createElement("div");
+            name.textContent = player.name;
+            div.appendChild(avatar);
+            div.appenChild(name);
+            container.appenChild(div);
+        });
+    }
+</script>
 </html>
