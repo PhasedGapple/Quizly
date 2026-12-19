@@ -62,21 +62,28 @@ button:hover {
 </head>
 <body>
     
-   <h1>question provided from backend?</h1>
+   <h1 id="question">LOADING QUESTIONS...</h1>
    <div class="container">
-    <button class="abtn">Question A</button>
-    <button class="lbtn">Question B</button>
-    <button class="kbtn">Question C</button>
-    <button class="mbtn">Question D</button>
+    <button id="answer1" onclick="getVote(1)" class="abtn">Question A</button>
+    <button id="answer2" onclick="getVote(2)" class="lbtn">Question B</button>
+    <button id="answer3" onclick="getVote(3)" class="kbtn">Question C</button>
+    <button id="answer4" onclick="getVote(4)" class="mbtn">Question D</button>
    </div>
 </body>
 </html>
 
 <script>
+    let ans = 39;
+
+    function getVote(answer)
+    {
+        ans = answer;
+    }
+    
      async function getQuiz() {
         const params = new URLSearchParams(window.location.search);
         const quiz = params.get("quiz");
-
+        
         const response = await fetch("http://127.0.0.1:8080/api/v1/quizzes/get", {
             method: "POST",
             headers: {
@@ -86,9 +93,27 @@ button:hover {
                 name: quiz
             })
         });
-
+        
         const data = await response.json();
+        const currquestion = 0;
 
+        document.getElementById("question").textContent = data.quiz[currquestion].question;
+
+        for (let i = 1; i <= 4; i++) {
+            const button = document.getElementById(`answer${i}`);
+
+            button.style.display = i <= q.answers.length ? "" : "none";
+
+            if (i <= q.answers.length) {
+                button.textContent = q.answers[i - 1];
+                button.onclick = () => checkAnswer(i);
+            }
+        }
+
+        while (ans === 39) {
+            await new Promise(resolve => setTimeout(resolve, 10));
+        }
+        
         console.log(data);
     }
 
