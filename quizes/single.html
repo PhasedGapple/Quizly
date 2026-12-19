@@ -10,6 +10,7 @@
 
 h2{
     font-family:'nunito', cursive;
+    font-size: 400%;
 }
 h1 {
     font-family:'Luckiest Guy', cursive;
@@ -28,7 +29,7 @@ button {
     width: 100%;
     height: 100%;
     font-family: "Luckiest Guy", cursive;
-    font-size: 30px;
+    font-size: 60px;
     color: white;
     border: 3px solid black;
     border-radius: 12px;
@@ -63,6 +64,7 @@ button:hover {
 <body>
     
    <h1 id="question">LOADING QUESTIONS...</h1>
+   <h2 id="score"></h2>
    <div class="container">
     <button id="answer1" onclick="getVote(1)" class="abtn">Question A</button>
     <button id="answer2" onclick="getVote(2)" class="lbtn">Question B</button>
@@ -74,7 +76,7 @@ button:hover {
 
 <script>
     let ans = 39;
-
+    let score = 0;
     function getVote(answer)
     {
         ans = answer;
@@ -95,26 +97,38 @@ button:hover {
         });
         
         const data = await response.json();
-        const currquestion = 0;
 
-        document.getElementById("question").textContent = data.quiz[currquestion].question;
+        for (let b = 0; b < data.quiz.length; b++) {
+            document.getElementById("question").textContent = data.quiz[b].question;
 
-        for (let i = 1; i <= 4; i++) {
-            const button = document.getElementById(`answer${i}`);
+            for (let i = 1; i <= 4; i++) {
+                const button = document.getElementById(`answer${i}`);
 
-            button.style.display = i <= q.answers.length ? "" : "none";
+                button.style.display = i <= data.quiz[b].answers.length ? "" : "none";
 
-            if (i <= q.answers.length) {
-                button.textContent = q.answers[i - 1];
-                button.onclick = () => checkAnswer(i);
+                if (i <= data.quiz[b].answers.length) {
+                    button.textContent = data.quiz[b].answers[i - 1];
+                }
             }
+
+            while (ans === 39) {
+                await new Promise(resolve => setTimeout(resolve, 10));
+            }
+            
+            if (ans === data.quiz[b].correct)
+                score = score + 1
+
+            ans = 39;
         }
 
-        while (ans === 39) {
-            await new Promise(resolve => setTimeout(resolve, 10));
-        }
+        document.getElementById("question").textContent = "Finished!";
+        for (let i = 1; i <= 4; i++) {
+                const button = document.getElementById(`answer${i}`);
+
+                button.style.display = "none";
+            }
         
-        console.log(data);
+        document.getElementById("score").textContent = "Your score: " + score;
     }
 
     getQuiz();
