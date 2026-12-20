@@ -65,6 +65,7 @@ button:hover {
     
    <h1 id="question">LOADING QUESTIONS...</h1>
    <h2 id="score"></h2>
+   <button id="goback" onclick="window.location.href = '../home.html'" style="display: none;" class="abtn">Go back!</button>
    <div class="container">
     <button id="answer1" onclick="getVote(1)" class="abtn">Question A</button>
     <button id="answer2" onclick="getVote(2)" class="lbtn">Question B</button>
@@ -86,7 +87,7 @@ button:hover {
         const params = new URLSearchParams(window.location.search);
         const quiz = params.get("quiz");
         
-        const response = await fetch("http://127.0.0.1:8080/api/v1/quizzes/get", {
+        const response = await fetch("/api/v1/quizzes/get", {
             method: "POST",
             headers: {
                 "Content-Type": "application/json"
@@ -129,6 +130,7 @@ button:hover {
             }
         
         document.getElementById("score").textContent = "Your score: " + score;
+        document.getElementById("goback").style.display = "";
     }
 
     getQuiz();
