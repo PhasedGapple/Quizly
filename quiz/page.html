@@ -108,7 +108,7 @@
 <br>
 <a href">
 <button id="alone">Play Alone</button>
-<button>Play as a Group</button>
+<button id="group">Host as a Group</button>
 <br>
 <br>
 <div style="text-align: left;">
@@ -120,7 +120,7 @@
         const params = new URLSearchParams(window.location.search);
         const quiz = params.get("quiz");
         
-        const response = await fetch("http://localhost:8080/api/v1/quizzes/get", {
+        const response = await fetch("/api/v1/quizzes/get", {
             method: "POST",
             headers: {
                 "Content-Type": "application/json"
@@ -143,8 +143,13 @@
 
         const alone = document.getElementById("alone");
         alone.onclick = () => {
-            window.location.href = ""
+            window.location.href = "single.html?quiz=" + quiz;
         };
+
+        const group = document.getElementById("group");
+        group.onclick = () => {
+            window.location.href = "host.html?quiz=" + quiz;
+        }
     }
 
     getQuiz();
