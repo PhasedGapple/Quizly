@@ -65,6 +65,8 @@
         img {
             display: block;
             width: 100%;
+            object-fit: cover;
+            object-position: center;
             height: 175px;
             border-radius: 15px;
          }
@@ -96,26 +98,55 @@
    </style>
 </head>
 <body>
-   <img/>
-   <h1>test</h1>
-<div class="container">
-   <h2>description:</h2>
-   <h3>placeholder</h3>   
-</div> 
+   <img id="img"/>
+   <h1 id="name"></h1>
+   <div class="container">
+      <h2>Description:</h2>
+      <h3 id="desc"></h3>   
+   </div> 
 <br>
 <br>
-<a href="file:///C:/Users/Tech%20aarohi/Documents/Quizly/Quizly/lobby.html?">
-<button>Play Alone</button>
-</a>
-<a href="file:///C:/Users/Tech%20aarohi/Documents/Quizly/Quizly/lobby.html? ">
+<a href">
+<button id="alone">Play Alone</button>
 <button>Play as a Group</button>
-</a>
 <br>
 <br>
 <div style="text-align: left;">
-    <a href="file:///C:/Users/Tech%20aarohi/Documents/Quizly/Quizly/home.html">
-    <button class="lbutton">Go Back</button>
-    </a>
+    <button onclick="window.location.href = '/home.html'" class="lbutton">Go Back</button>
 </div>
 </body>
+<script>
+    async function getQuiz() {
+        const params = new URLSearchParams(window.location.search);
+        const quiz = params.get("quiz");
+        
+        const response = await fetch("http://localhost:8080/api/v1/quizzes/get", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                name: quiz
+            })
+        });
+
+        const data = await response.json();
+
+        const img = document.getElementById("img");
+        img.src = data.img;
+
+        const name = document.getElementById("name");
+        name.textContent = data.name;
+
+        const text = document.getElementById("desc");
+        text.textContent = data.description;
+
+        const alone = document.getElementById("alone");
+        alone.onclick = () => {
+            window.location.href = ""
+        };
+    }
+
+    getQuiz();
+</script>
 </html>
