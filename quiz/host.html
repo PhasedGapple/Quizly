@@ -4,7 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
      <link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&display=swap" rel="stylesheet">
-    <title>Host a game!</title>
+     <link href="https://fonts.googleapis.com/css2?family=Gemunu+Libre:wght@700&display=swap" rel="stylesheet">
+    <title>Group Quiz</title>
 <style>
 
 
@@ -30,7 +31,7 @@ button {
          font-size: 24px;
          color: white;
          background: darkred;
-         padding: 16px 30px;
+         padding: 8px 15px;
          border: 3px solid black;
          border-radius: 12px;
          text-decoration: none;
@@ -42,36 +43,57 @@ button {
          transform: translate(-3px, -3px);
          box-shadow: 8px 8px 0 black;
         }
-        
+
+input {
+    font-size: 150%;
+    border-radius: 8px;
+    font-family: 'Gemunu Libre', sans-serif;
+}
 
 </style>
 </head>
 <body>
-    <h1>Host a game!</h1>
-    <h2>Number of seconds to vote in every round</h2>
-    <input type="number" value="20" style="font-family: 'Luckiest Guy', cursive; font-size: 200%; text-align: center;"></input>
+    <div id="usernameselection">
+        <form id="joinForm">
+            <input type="text" id="username" placeholder="Enter Username" maxlength="16" minlength="3" autocomplete="off" required>
+            <button type="submit">Confirm</button>
+        </form>
+    </div>
+
+    <div id="lobby" hidden>
+        <h1 id="pin">PIN Code: XXXXXX</h1>
+    </div>
 </body>
 </html>
 
 <script>
-     async function getQuiz() {
+     async function host(username) {
         const params = new URLSearchParams(window.location.search);
         const quiz = params.get("quiz");
         
-        const response = await fetch("/api/v1/quizzes/get", {
+        const response = await fetch("http://localhost:8080/api/v1/quizzes/host", {
             method: "POST",
             headers: {
-                "Content-Type": "application/json"
+                "Content-Type": "text/plain"
             },
             body: JSON.stringify({
                 name: quiz
             })
         });
         
-        const data = await response.json();
+        const pin = await response.text();
 
-        
+        document.getElementById("pin").textContent = "PIN Code: " + pin;
+        document.getElementById("lobby").hidden = false;
     }
 
-    getQuiz();
+    document.getElementById("joinForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        
+        username = document.getElementById("username");
+
+        document.getElementById("usernameselection").hidden = true;
+
+        host(username);
+    });
 </script>
