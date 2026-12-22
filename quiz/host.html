@@ -25,6 +25,10 @@ h1 {
     font-size: 300%;
 }
 
+.chibi {
+    font-size: 50%;
+}
+
 body{
     background-color:tomato;
     color:whitesmoke;
@@ -60,11 +64,53 @@ input {
     justify-content: center;
     flex-direction: column;
     align-items: center;
-    padding-top: 10vh;
 }
 
 .hidden {
     display: none !important;
+}
+
+#avatarPicker{
+            width:330px;
+            margin:auto;
+            padding:15px;
+            background:darkred;
+            border-radius:2px;
+            text-align:center;
+            color:white;
+            font-family:arial;
+        }
+        #avatarPicker svg {
+            width:180px;
+            height:180px;
+            display:block;
+            margin:auto;
+        }
+        .avatarRow {
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            gap:22px;
+            margin:8px;
+        }
+        .avatarRow button{
+            background:rgb(170, 5, 5);
+            border:0;
+            color:white;
+            font-size:32px;
+            font-weight:bold;
+            cursor:pointer
+        }
+        .avaterRow span{
+            width:95px;
+            font-weight:bold;
+        }
+
+.user {
+    display: inline-block;
+    padding: 40px 150px;
+    background-color: blanchedalmond;
+    border-radius: 16px;
 }
 
 </style>
@@ -74,64 +120,64 @@ input {
         <h1 class="smol">Enter your username & avatar</h1>
         <div id="avatarPicker">
 
+                    
+        <div class="avatarPreview">
+
+            <svg viewBox="0 0 200 200" id="avatar">
             
-  <div class="avatarPreview">
+            <circle id="avHead" cx="100" cy="105" r="65" fill="#b83232"/>
 
-    <svg viewBox="0 0 200 200" id="avatar">
-      
-      <circle id="avHead" cx="100" cy="105" r="65" fill="#b83232"/>
+            
+            <g id="avHat"></g>
 
-      
-      <g id="avHat"></g>
+            
+            <g id="avEyes">
+                <circle cx="80" cy="100" r="7" fill="#111"/>
+                <circle cx="120" cy="100" r="7" fill="#111"/>
+            </g>
 
-     
-      <g id="avEyes">
-        <circle cx="80" cy="100" r="7" fill="#111"/>
-        <circle cx="120" cy="100" r="7" fill="#111"/>
-      </g>
+            
+            <g id="avMouth">
+                <path d="M85 130 Q100 145 115 130"
+                fill="none" stroke="#111" stroke-width="4"
+                stroke-linecap="round"/>
+            </g>
+            </svg>
 
-      
-      <g id="avMouth">
-        <path d="M85 130 Q100 145 115 130"
-          fill="none" stroke="#111" stroke-width="4"
-          stroke-linecap="round"/>
-      </g>
-    </svg>
+            <button onclick="randomAvatar()" class="diceButton">
+            🎲
+            </button>
 
-    <button onclick="randomAvatar()" class="diceButton">
-      🎲
-    </button>
+        </div>
 
-  </div>
+        
+        <h3>AVATAR EDITOR:</h3>
 
-  
-  <h3>AVATAR EDITOR:</h3>
+        <div class="avatarRow">
+            <button onclick="changeAvatar('color', -1)">❮</button>
+            <span>Skin Color</span>
+            <button onclick="changeAvatar('color', 1)">❯</button>
+        </div>
 
-  <div class="avatarRow">
-    <button onclick="changeAvatar('color', -1)">❮</button>
-    <span>Skin Color</span>
-    <button onclick="changeAvatar('color', 1)">❯</button>
-  </div>
+        <div class="avatarRow">
+            <button onclick="changeAvatar('eyes', -1)">❮</button>
+            <span>Eyes</span>
+            <button onclick="changeAvatar('eyes', 1)">❯</button>
+        </div>
 
-  <div class="avatarRow">
-    <button onclick="changeAvatar('eyes', -1)">❮</button>
-    <span>Eyes</span>
-    <button onclick="changeAvatar('eyes', 1)">❯</button>
-  </div>
+        <div class="avatarRow">
+            <button onclick="changeAvatar('mouth', -1)">❮</button>
+            <span>Mouth</span>
+            <button onclick="changeAvatar('mouth', 1)">❯</button>
+        </div>
 
-  <div class="avatarRow">
-    <button onclick="changeAvatar('mouth', -1)">❮</button>
-    <span>Mouth</span>
-    <button onclick="changeAvatar('mouth', 1)">❯</button>
-  </div>
+        <div class="avatarRow">
+            <button onclick="changeAvatar('hat', -1)">❮</button>
+            <span>Hat</span>
+            <button onclick="changeAvatar('hat', 1)">❯</button>
+        </div>
 
-  <div class="avatarRow">
-    <button onclick="changeAvatar('hat', -1)">❮</button>
-    <span>Hat</span>
-    <button onclick="changeAvatar('hat', 1)">❯</button>
-  </div>
-
-</div>
+        </div>
         <form id="joinForm">
             <input type="text" id="username" placeholder="Enter Username" maxlength="16" minlength="3" autocomplete="off" required>
             <button type="submit">Confirm</button>
@@ -145,6 +191,7 @@ input {
 </html>
 
 <script>
+    let authnum;
         class Avatars {
   constructor() {
     this.color = 0;
@@ -247,13 +294,48 @@ updateAvatar();
         document.getElementById("pin").textContent = "PIN Code: " + pin;
         document.getElementById("usernameselection").classList.add("hidden");
         document.getElementById("lobby").hidden = false;
+
+        const color = avatar.color;
+        const eyes = avatar.eyes;
+        const mouth = avatar.mouth;
+        const hat = avatar.hat;
+
+        const auth = await fetch("http://localhost:8080/api/v1/quizzes/join", {
+            method: "POST",
+            headers: {
+                "Content-Type": "text/plain"
+            },
+            body: JSON.stringify({
+                code: pin,
+                username: username,
+                color: color,
+                eyes: eyes,
+                mouth: mouth,
+                hat: hat
+            })
+        });
+
+        authnum = auth.text();
+
+        const plrdiv = document.createElement("div");
+
+        const usrdiv = document.createElement("div");
+        usrdiv.classList.add("user");
+
+        const nameh = document.createElement("h1");
+        nameh.classList.add("chibi");
+        nameh.textContent = username;
+
+        usrdiv.append(nameh);
+        plrdiv.append(usrdiv);
+        document.body.append(plrdiv);
     }
 
     document.getElementById("joinForm").addEventListener("submit", (e) => {
         e.preventDefault();
         
-        username = document.getElementById("username");
+        usr = document.getElementById("username");
 
-        host(username);
+        host(usr.value);
     });
 </script>
