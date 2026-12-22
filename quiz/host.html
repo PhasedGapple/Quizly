@@ -74,11 +74,7 @@ input {
         <h1 class="smol">Enter your username & avatar</h1>
         <div id="avatarPicker">
 
-  
-  <h3>USERNAME:</h3>
-  <input type="text" id="username" placeholder="Enter username">
-
-  
+            
   <div class="avatarPreview">
 
     <svg viewBox="0 0 200 200" id="avatar">
@@ -206,6 +202,32 @@ function changeAvatar(type, direction) {
 
   updateAvatar();
 }
+function updateAvatar() {
+  document.getElementById("avHead").setAttribute(
+    "fill", colors[avatar.color]
+  );
+
+  document.getElementById("avEyes").innerHTML =
+    eyeStyles[avatar.eyes];
+
+  document.getElementById("avMouth").innerHTML =
+    mouthStyles[avatar.mouth];
+
+  document.getElementById("avHat").innerHTML =
+    hatStyles[avatar.hat];
+}
+
+function randomAvatar() {
+  avatar.color = Math.floor(Math.random() * colors.length);
+  avatar.eyes = Math.floor(Math.random() * eyeStyles.length);
+  avatar.mouth = Math.floor(Math.random() * mouthStyles.length);
+  avatar.hat = Math.floor(Math.random() * hatStyles.length);
+
+  updateAvatar();
+}
+
+updateAvatar();
+
      async function host(username) {
         const params = new URLSearchParams(window.location.search);
         const quiz = params.get("quiz");
