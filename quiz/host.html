@@ -20,6 +20,11 @@ h1 {
     -webkit-text-stroke: 2px black;
     
 }
+
+.smol {
+    font-size: 300%;
+}
+
 body{
     background-color:tomato;
     color:whitesmoke;
@@ -50,10 +55,87 @@ input {
     font-family: 'Gemunu Libre', sans-serif;
 }
 
+#usernameselection {
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 10vh;
+}
+
+.hidden {
+    display: none !important;
+}
+
 </style>
 </head>
 <body>
     <div id="usernameselection">
+        <h1 class="smol">Enter your username & avatar</h1>
+        <div id="avatarPicker">
+
+  
+  <h3>USERNAME:</h3>
+  <input type="text" id="username" placeholder="Enter username">
+
+  
+  <div class="avatarPreview">
+
+    <svg viewBox="0 0 200 200" id="avatar">
+      
+      <circle id="avHead" cx="100" cy="105" r="65" fill="#b83232"/>
+
+      
+      <g id="avHat"></g>
+
+     
+      <g id="avEyes">
+        <circle cx="80" cy="100" r="7" fill="#111"/>
+        <circle cx="120" cy="100" r="7" fill="#111"/>
+      </g>
+
+      
+      <g id="avMouth">
+        <path d="M85 130 Q100 145 115 130"
+          fill="none" stroke="#111" stroke-width="4"
+          stroke-linecap="round"/>
+      </g>
+    </svg>
+
+    <button onclick="randomAvatar()" class="diceButton">
+      🎲
+    </button>
+
+  </div>
+
+  
+  <h3>AVATAR EDITOR:</h3>
+
+  <div class="avatarRow">
+    <button onclick="changeAvatar('color', -1)">❮</button>
+    <span>Skin Color</span>
+    <button onclick="changeAvatar('color', 1)">❯</button>
+  </div>
+
+  <div class="avatarRow">
+    <button onclick="changeAvatar('eyes', -1)">❮</button>
+    <span>Eyes</span>
+    <button onclick="changeAvatar('eyes', 1)">❯</button>
+  </div>
+
+  <div class="avatarRow">
+    <button onclick="changeAvatar('mouth', -1)">❮</button>
+    <span>Mouth</span>
+    <button onclick="changeAvatar('mouth', 1)">❯</button>
+  </div>
+
+  <div class="avatarRow">
+    <button onclick="changeAvatar('hat', -1)">❮</button>
+    <span>Hat</span>
+    <button onclick="changeAvatar('hat', 1)">❯</button>
+  </div>
+
+</div>
         <form id="joinForm">
             <input type="text" id="username" placeholder="Enter Username" maxlength="16" minlength="3" autocomplete="off" required>
             <button type="submit">Confirm</button>
@@ -67,6 +149,63 @@ input {
 </html>
 
 <script>
+        class Avatars {
+  constructor() {
+    this.color = 0;
+    this.eyes = 0;
+    this.mouth = 0;
+    this.hat = 0;
+  }
+}
+
+const avatar = new Avatars();
+
+const colors = [
+  "#b83232",
+  "#f2c094",
+  "#e6a15c",
+  "#8d5524",
+  "#f5d6a0",
+  "#d9a7a7"
+];
+
+const eyeStyles = [
+  '<circle cx="80" cy="100" r="7" fill="#111"/><circle cx="120" cy="100" r="7" fill="#111"/>',
+  '<path d="M70 100 Q80 90 90 100 M110 100 Q120 90 130 100" fill="none" stroke="#111" stroke-width="4"/>',
+  '<circle cx="80" cy="100" r="9" fill="#fff" stroke="#111" stroke-width="3"/><circle cx="120" cy="100" r="9" fill="#fff" stroke="#111" stroke-width="3"/>'
+];
+
+const mouthStyles = [
+  '<path d="M85 130 Q100 145 115 130" fill="none" stroke="#111" stroke-width="4"/>',
+  '<path d="M85 135 L115 135" stroke="#111" stroke-width="4"/>',
+  '<ellipse cx="100" cy="135" rx="8" ry="12" fill="#111"/>'
+];
+
+const hatStyles = [
+  '',
+  '<path d="M55 65 L100 15 L145 65 Z" fill="#222"/>',
+  '<path d="M50 65 Q100 35 150 65 L150 75 L50 75 Z" fill="#2874c8"/>',
+  '<path d="M55 65 L145 65 L140 35 L60 35 Z" fill="#d4a017"/>'
+];
+
+function changeAvatar(type, direction) {
+  const options = {
+    color: colors,
+    eyes: eyeStyles,
+    mouth: mouthStyles,
+    hat: hatStyles
+  };
+
+  const property = type;
+  const list = options[property];
+
+  if (!list) return;
+
+  avatar[property] =
+    (avatar[property] + direction + list.length) % list.length;
+
+  updateAvatar();
+}
      async function host(username) {
         const params = new URLSearchParams(window.location.search);
         const quiz = params.get("quiz");
@@ -84,6 +223,7 @@ input {
         const pin = await response.text();
 
         document.getElementById("pin").textContent = "PIN Code: " + pin;
+        document.getElementById("usernameselection").classList.add("hidden");
         document.getElementById("lobby").hidden = false;
     }
 
@@ -91,8 +231,6 @@ input {
         e.preventDefault();
         
         username = document.getElementById("username");
-
-        document.getElementById("usernameselection").hidden = true;
 
         host(username);
     });
