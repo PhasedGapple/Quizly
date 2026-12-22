@@ -26,7 +26,7 @@ h1 {
 }
 
 .chibi {
-    font-size: 50%;
+    font-size: 150%;
 }
 
 body{
@@ -108,7 +108,7 @@ input {
 
 .user {
     display: inline-block;
-    padding: 40px 150px;
+    padding: 15px 75px;
     background-color: blanchedalmond;
     border-radius: 16px;
 }
@@ -290,6 +290,7 @@ updateAvatar();
         });
         
         const pin = await response.text();
+        
 
         document.getElementById("pin").textContent = "PIN Code: " + pin;
         document.getElementById("usernameselection").classList.add("hidden");
@@ -326,9 +327,50 @@ updateAvatar();
         nameh.classList.add("chibi");
         nameh.textContent = username;
 
+
+        const svgNS = "http://www.w3.org/2000/svg";
+
+        const viewbox = document.createElementNS(svgNS, "svg");
+        viewbox.setAttribute("viewBox", "0 0 200 200");
+        viewbox.setAttribute("width", "200");
+        viewbox.setAttribute("height", "200");
+        
+        const head = document.createElementNS(svgNS, "circle");
+        head.setAttribute("cx", "100");
+        head.setAttribute("cy", "105");
+        head.setAttribute("r", "65");
+        head.setAttribute("fill", colors[color]);
+
+        const avhat = document.createElementNS(svgNS, "g");
+        avhat.innerHTML = hatStyles[hat];
+
+        const aveyes = document.createElementNS(svgNS, "g");
+        aveyes.innerHTML = eyeStyles[eyes];
+
+        const avmouth = document.createElementNS(svgNS, "g");
+        avmouth.innerHTML = mouthStyles[mouth];
+
+        viewbox.append(head);
+        viewbox.append(avhat);
+        viewbox.append(aveyes);
+        viewbox.append(avmouth);
+        usrdiv.append(viewbox);
         usrdiv.append(nameh);
         plrdiv.append(usrdiv);
         document.body.append(plrdiv);
+
+        while (true)
+        {
+            await new Promise(resolve => setTimeout(resolve, 2000));
+            const plrs = await fetch("http://localhost:8080/api/v1/quizzes/getMembers?code=" + pin, {
+                method: "GET",
+                headers: {
+                    "Content-Type": "application/json"
+                }
+            });
+
+            console.log(plrs.json());
+        }
     }
 
     document.getElementById("joinForm").addEventListener("submit", (e) => {
