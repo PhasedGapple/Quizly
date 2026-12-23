@@ -186,6 +186,9 @@ input {
 
     <div id="lobby" hidden>
         <h1 id="pin">PIN Code: XXXXXX</h1>
+        <button onclick="start()">Start Game!</button>
+        <br/>
+        <br/>
     </div>
 </body>
 </html>
@@ -274,6 +277,11 @@ function randomAvatar() {
 }
 
 updateAvatar();
+let yettostart = true;
+    function start()
+    {
+        yettostart = false;
+    }
 
      async function host(username) {
         const params = new URLSearchParams(window.location.search);
@@ -319,6 +327,7 @@ updateAvatar();
         authnum = auth.text();
 
         const plrdiv = document.createElement("div");
+        plrdiv.id = "plrdiv";
 
         const usrdiv = document.createElement("div");
         usrdiv.classList.add("user");
@@ -357,11 +366,11 @@ updateAvatar();
         usrdiv.append(viewbox);
         usrdiv.append(nameh);
         plrdiv.append(usrdiv);
-        document.body.append(plrdiv);
+        document.getElementById("lobby").append(plrdiv);
 
-        while (true)
+        while (yettostart)
         {
-            await new Promise(resolve => setTimeout(resolve, 2000));
+            await new Promise(resolve => setTimeout(resolve, 1500));
             const plrs = await fetch("http://localhost:8080/api/v1/quizzes/getMembers?code=" + pin, {
                 method: "GET",
                 headers: {
@@ -369,8 +378,70 @@ updateAvatar();
                 }
             });
 
-            console.log(plrs.json());
+            const pjson = await plrs.json();
+            
+            pjson.forEach(player => {
+                plrdiv.innerHTML = "";
+
+                const nusrdiv = document.createElement("div");
+                nusrdiv.classList.add("user");
+
+                const nnameh = document.createElement("h1");
+                nnameh.classList.add("chibi");
+                nnameh.textContent = player.name;
+
+                const nviewbox = document.createElementNS(svgNS, "svg");
+                nviewbox.setAttribute("viewBox", "0 0 200 200");
+                nviewbox.setAttribute("width", "200");
+                nviewbox.setAttribute("height", "200");
+                
+                const nhead = document.createElementNS(svgNS, "circle");
+                nhead.setAttribute("cx", "100");
+                nhead.setAttribute("cy", "105");
+                nhead.setAttribute("r", "65");
+                nhead.setAttribute("fill", colors[player.avatar.color]);
+
+                const navhat = document.createElementNS(svgNS, "g");
+                navhat.innerHTML = hatStyles[player.avatar.hat];
+
+                const naveyes = document.createElementNS(svgNS, "g");
+                naveyes.innerHTML = eyeStyles[player.avatar.eyes];
+
+                const navmouth = document.createElementNS(svgNS, "g");
+                navmouth.innerHTML = mouthStyles[player.avatar.mouth];
+
+                nviewbox.append(nhead);
+                nviewbox.append(navhat);
+                nviewbox.append(naveyes);
+                nviewbox.append(navmouth);
+                nusrdiv.append(nviewbox);
+                nusrdiv.append(nnameh);
+                plrdiv.append(nusrdiv);
+            });
         }
+
+        document.getElementById("lobby").remove();
+
+        const startgame = await fetch("http://localhost:8080/api/v1/quizzes/start", {
+            method: "POST",
+            headers: {
+                "Content-Type": "text/plain"
+            },
+            body: JSON.stringify({
+                code: pin,
+                authkey: authkey
+            })
+        });
+
+        const questions = await fetch("http://localhost:8080/api/v1/quizzes/getquestions", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                code: pin
+            })
+        })
     }
 
     document.getElementById("joinForm").addEventListener("submit", (e) => {
