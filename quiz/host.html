@@ -487,9 +487,10 @@ let yettostart = true;
         const questions = await questionsreq.json();
         console.log(questions);
         document.getElementById("main").classList.remove("hidden");
-        questions.forEach((question, index) => {
-
-        });
+        for (const question of questions) {
+            
+            await new Promise(resolve => setTimeout(resolve, 20000));
+        }
     }
 
     document.getElementById("joinForm").addEventListener("submit", (e) => {
