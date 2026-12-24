@@ -113,6 +113,40 @@ input {
     border-radius: 16px;
 }
 
+.quiz button {
+    width: 100%;
+    height: 100%;
+    font-family: "Luckiest Guy", cursive;
+    font-size: 60px;
+    color: white;
+    border: 3px solid black;
+    border-radius: 12px;
+    box-shadow: 5px 5px 0 black;
+    transition: 0.15s;
+    cursor: pointer;
+}
+
+.quiz button:hover {
+    transform: translateY(3px);
+    box-shadow: 2px 2px 0 black;
+    filter: brightness(0.85);
+}
+
+.quiz {
+            width: 75vw;
+            height: 75vh;
+            margin: auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            grid-template-rows: 1fr 1fr;
+            gap: 12px;
+        }
+
+.abtn { background: #e21b3c; }
+.lbtn { background: #1368ce; }
+.kbtn { background: #d89e00; }
+.mbtn { background: #26890c; }
+
 </style>
 </head>
 <body>
@@ -190,6 +224,16 @@ input {
         <br/>
         <br/>
     </div>
+
+    <div id="main" class="hidden">
+        <h1 id="currentquestion">LOADING QUESTIONS...</h1>
+        <div id="view" class="quiz">
+            <button id="answer1" onclick="getVote(1)" class="abtn">Question A</button>
+            <button id="answer2" onclick="getVote(2)" class="lbtn">Question B</button>
+            <button id="answer3" onclick="getVote(3)" class="kbtn">Question C</button>
+            <button id="answer4" onclick="getVote(4)" class="mbtn">Question D</button>
+    </div>
+   </div>
 </body>
 </html>
 
@@ -324,7 +368,7 @@ let yettostart = true;
             })
         });
 
-        authnum = auth.text();
+        authnum = await auth.text();
 
         const plrdiv = document.createElement("div");
         plrdiv.id = "plrdiv";
@@ -429,19 +473,23 @@ let yettostart = true;
             },
             body: JSON.stringify({
                 code: pin,
-                authkey: authkey
+                authkey: authnum
             })
         });
 
-        const questions = await fetch("http://localhost:8080/api/v1/quizzes/getquestions", {
-            method: "POST",
+        const questionsreq = await fetch("http://localhost:8080/api/v1/quizzes/getquestions?code=" + pin, {
+            method: "GET",
             headers: {
                 "Content-Type": "application/json"
-            },
-            body: JSON.stringify({
-                code: pin
-            })
+            }
         })
+
+        const questions = await questionsreq.json();
+        console.log(questions);
+        document.getElementById("main").classList.remove("hidden");
+        questions.forEach((question, index) => {
+
+        });
     }
 
     document.getElementById("joinForm").addEventListener("submit", (e) => {
