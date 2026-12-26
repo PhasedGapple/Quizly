@@ -234,6 +234,11 @@ input {
             <button id="answer4" onclick="getVote(4)" class="mbtn">Question D</button>
     </div>
    </div>
+
+   <div id="voted" class="hidden">
+        <h1>Good Job!</h1>
+        <h2 class="smol">Keep this pace up, your scores will be shown at the end of the game.</h2>
+   </div>
 </body>
 </html>
 
@@ -321,12 +326,30 @@ function randomAvatar() {
 }
 
 updateAvatar();
+
 let yettostart = true;
+let pin = "0";
     function start()
     {
         yettostart = false;
     }
+    
 
+    async function getVote(selection)
+    {
+        const vote = await fetch("http://localhost:8080/api/v1/quizzes/vote?code=" + pin + "&authkey=" + authnum + "&selection=" + selection, {
+            method: "GET",
+            headers: {
+                "Content-Type": "text/plain"
+            }
+        });
+
+
+        document.getElementById("main").classList.add("hidden");
+        document.getElementById("voted").classList.remove("hidden");
+    }
+
+    
      async function host(username) {
         const params = new URLSearchParams(window.location.search);
         const quiz = params.get("quiz");
@@ -341,7 +364,7 @@ let yettostart = true;
             })
         });
         
-        const pin = await response.text();
+        pin = await response.text();
         
 
         document.getElementById("pin").textContent = "PIN Code: " + pin;
@@ -414,7 +437,7 @@ let yettostart = true;
 
         while (yettostart)
         {
-            await new Promise(resolve => setTimeout(resolve, 1500));
+            await new Promise(resolve => setTimeout(resolve, 1000));
             const plrs = await fetch("http://localhost:8080/api/v1/quizzes/getMembers?code=" + pin, {
                 method: "GET",
                 headers: {
@@ -485,12 +508,34 @@ let yettostart = true;
         })
 
         const questions = await questionsreq.json();
-        console.log(questions);
-        document.getElementById("main").classList.remove("hidden");
+        
         for (const question of questions) {
-            
-            await new Promise(resolve => setTimeout(resolve, 20000));
+            document.getElementById("voted").classList.add("hidden");
+            document.getElementById("main").classList.remove("hidden");
+            document.getElementById("currentquestion").textContent = question.question;
+            for (let i = 1; i <= 4; i++) {
+                const button = document.getElementById(`answer${i}`);
+
+                button.style.display = i <= question.answers.length ? "" : "none";
+
+                if (i <= question.answers.length) {
+                    button.textContent = question.answers[i - 1];
+                }
+            }
+            await new Promise(resolve => setTimeout(resolve, 10000));
         }
+
+        const stats = await fetch("http://localhost:8080/api/v1/quizzes/plrstats?code=" + pin + "&authkey=" + authnum, {
+            method: "GET",
+            headers: {
+                "Content-Type": "application/json"
+            }
+        });
+
+        const pointstats = await stats.json();
+        const points = pointstats.points;
+
+        
     }
 
     document.getElementById("joinForm").addEventListener("submit", (e) => {
