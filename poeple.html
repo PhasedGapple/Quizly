@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+     <link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&display=swap" rel="stylesheet">
+     <link href="https://fonts.googleapis.com/css2?family=Gemunu+Libre:wght@700&display=swap" rel="stylesheet">
+    <title>Group Quiz</title>
+<style>
+
+
+h2{
+    font-family:'nunito', cursive;
+    -webkit-text-stroke: 1px black;
+}
+h1 {
+    font-family:'Luckiest Guy', cursive;
+    font-size:450%;
+    text-shadow: 4px 4px 4px #000;
+    -webkit-text-stroke: 2px black;
+    
+}
+
+.smol {
+    font-size: 300%;
+}
+
+.chibi {
+    font-size: 150%;
+}
+
+body{
+    background-color:tomato;
+    color:whitesmoke;
+    text-align:center;
+}
+
+button {
+         font-family: "Luckiest Guy", cursive;
+         font-size: 24px;
+         color: white;
+         background: darkred;
+         padding: 8px 15px;
+         border: 3px solid black;
+         border-radius: 12px;
+         text-decoration: none;
+         box-shadow: 5px 5px 0 black;
+         transition: 0.15s;
+        }
+
+        button:hover {
+         transform: translate(-3px, -3px);
+         box-shadow: 8px 8px 0 black;
+        }
+
+input {
+    font-size: 150%;
+    border-radius: 8px;
+    font-family: 'Gemunu Libre', sans-serif;
+}
+
+#usernameselection {
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    align-items: center;
+}
+
+.hidden {
+    display: none !important;
+}
+
+#avatarPicker{
+            width:330px;
+            margin:auto;
+            padding:15px;
+            background:darkred;
+            border-radius:2px;
+            text-align:center;
+            color:white;
+            font-family:arial;
+        }
+        #avatarPicker svg {
+            width:180px;
+            height:180px;
+            display:block;
+            margin:auto;
+        }
+        .avatarRow {
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            gap:22px;
+            margin:8px;
+        }
+        .avatarRow button{
+            background:rgb(170, 5, 5);
+            border:0;
+            color:white;
+            font-size:32px;
+            font-weight:bold;
+            cursor:pointer
+        }
+        .avaterRow span{
+            width:95px;
+            font-weight:bold;
+        }
+
+.user {
+    display: inline-block;
+    padding: 15px 75px;
+    background-color: blanchedalmond;
+    border-radius: 16px;
+}
+
+.quiz button {
+    width: 100%;
+    height: 100%;
+    font-family: "Luckiest Guy", cursive;
+    font-size: 60px;
+    color: white;
+    border: 3px solid black;
+    border-radius: 12px;
+    box-shadow: 5px 5px 0 black;
+    transition: 0.15s;
+    cursor: pointer;
+}
+
+.quiz button:hover {
+    transform: translateY(3px);
+    box-shadow: 2px 2px 0 black;
+    filter: brightness(0.85);
+}
+
+.quiz {
+            width: 75vw;
+            height: 75vh;
+            margin: auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            grid-template-rows: 1fr 1fr;
+            gap: 12px;
+        }
+
+.abtn { background: #e21b3c; }
+.lbtn { background: #1368ce; }
+.kbtn { background: #d89e00; }
+.mbtn { background: #26890c; }
+
+</style>
+</head>
+<body>
+    <div id="usernameselection">
+        <h1 class="smol">Enter your username & avatar</h1>
+        <div id="avatarPicker">
+
+                    
+        <div class="avatarPreview">
+
+            <svg viewBox="0 0 200 200" id="avatar">
+            
+            <circle id="avHead" cx="100" cy="105" r="65" fill="#b83232"/>
+
+            
+            <g id="avHat"></g>
+
+            
+            <g id="avEyes">
+                <circle cx="80" cy="100" r="7" fill="#111"/>
+                <circle cx="120" cy="100" r="7" fill="#111"/>
+            </g>
+
+            
+            <g id="avMouth">
+                <path d="M85 130 Q100 145 115 130"
+                fill="none" stroke="#111" stroke-width="4"
+                stroke-linecap="round"/>
+            </g>
+            </svg>
+
+            <button onclick="randomAvatar()" class="diceButton">
+            🎲
+            </button>
+
+        </div>
+
+        
+        <h3>AVATAR EDITOR:</h3>
+
+        <div class="avatarRow">
+            <button onclick="changeAvatar('color', -1)">❮</button>
+            <span>Skin Color</span>
+            <button onclick="changeAvatar('color', 1)">❯</button>
+        </div>
+
+        <div class="avatarRow">
+            <button onclick="changeAvatar('eyes', -1)">❮</button>
+            <span>Eyes</span>
+            <button onclick="changeAvatar('eyes', 1)">❯</button>
+        </div>
+
+        <div class="avatarRow">
+            <button onclick="changeAvatar('mouth', -1)">❮</button>
+            <span>Mouth</span>
+            <button onclick="changeAvatar('mouth', 1)">❯</button>
+        </div>
+
+        <div class="avatarRow">
+            <button onclick="changeAvatar('hat', -1)">❮</button>
+            <span>Hat</span>
+            <button onclick="changeAvatar('hat', 1)">❯</button>
+        </div>
+
+        </div>
+        <form id="joinForm">
+            <input type="text" id="username" placeholder="Enter Username" maxlength="16" minlength="3" autocomplete="off" required>
+            <button type="submit">Confirm</button>
+        </form>
+    </div>
+
+    <div id="lobby" hidden>
+        <h1 id="pin">PIN Code: XXXXXX</h1>
+        <button onclick="start()">Start Game!</button>
+        <br/>
+        <br/>
+    </div>
+
+    <div id="main" class="hidden">
+        <h1 id="currentquestion">LOADING QUESTIONS...</h1>
+        <div id="view" class="quiz">
+            <button id="answer1" onclick="getVote(1)" class="abtn">Question A</button>
+            <button id="answer2" onclick="getVote(2)" class="lbtn">Question B</button>
+            <button id="answer3" onclick="getVote(3)" class="kbtn">Question C</button>
+            <button id="answer4" onclick="getVote(4)" class="mbtn">Question D</button>
+    </div>
+   </div>
+
+   <div id="voted" class="hidden">
+        <h1>Good Job!</h1>
+        <h2 class="smol">Keep this pace up, your scores will be shown at the end of the game.</h2>
+   </div>
+
+   <div id="score" class="hidden">
+        <h2 class="smol">YOUR SCORE:</h2>
+        <h1 id="points"></h1>
+        <h1 class="chibi">Showing best scores in a moment...</h1>
+   </div>
+</body>
+</html>
+
+<script>
+    let authnum;
+        class Avatars {
+  constructor() {
+    this.color = 0;
+    this.eyes = 0;
+    this.mouth = 0;
+    this.hat = 0;
+  }
+}
+
+const avatar = new Avatars();
+
+const colors = [
+  "#b83232",
+  "#f2c094",
+  "#e6a15c",
+  "#8d5524",
+  "#f5d6a0",
+  "#d9a7a7"
+];
+
+const eyeStyles = [
+  '<circle cx="80" cy="100" r="7" fill="#111"/><circle cx="120" cy="100" r="7" fill="#111"/>',
+  '<path d="M70 100 Q80 90 90 100 M110 100 Q120 90 130 100" fill="none" stroke="#111" stroke-width="4"/>',
+  '<circle cx="80" cy="100" r="9" fill="#fff" stroke="#111" stroke-width="3"/><circle cx="120" cy="100" r="9" fill="#fff" stroke="#111" stroke-width="3"/>'
+];
+
+const mouthStyles = [
+  '<path d="M85 130 Q100 145 115 130" fill="none" stroke="#111" stroke-width="4"/>',
+  '<path d="M85 135 L115 135" stroke="#111" stroke-width="4"/>',
+  '<ellipse cx="100" cy="135" rx="8" ry="12" fill="#111"/>'
+];
+
+const hatStyles = [
+  '',
+  '<path d="M55 65 L100 15 L145 65 Z" fill="#222"/>',
+  '<path d="M50 65 Q100 35 150 65 L150 75 L50 75 Z" fill="#2874c8"/>',
+  '<path d="M55 65 L145 65 L140 35 L60 35 Z" fill="#d4a017"/>'
+];
+
+function changeAvatar(type, direction) {
+  const options = {
+    color: colors,
+    eyes: eyeStyles,
+    mouth: mouthStyles,
+    hat: hatStyles
+  };
+
+  const property = type;
+  const list = options[property];
+
+  if (!list) return;
+
+  avatar[property] =
+    (avatar[property] + direction + list.length) % list.length;
+
+  updateAvatar();
+}
+function updateAvatar() {
+  document.getElementById("avHead").setAttribute(
+    "fill", colors[avatar.color]
+  );
+
+  document.getElementById("avEyes").innerHTML =
+    eyeStyles[avatar.eyes];
+
+  document.getElementById("avMouth").innerHTML =
+    mouthStyles[avatar.mouth];
+
+  document.getElementById("avHat").innerHTML =
+    hatStyles[avatar.hat];
+}
+
+function randomAvatar() {
+  avatar.color = Math.floor(Math.random() * colors.length);
+  avatar.eyes = Math.floor(Math.random() * eyeStyles.length);
+  avatar.mouth = Math.floor(Math.random() * mouthStyles.length);
+  avatar.hat = Math.floor(Math.random() * hatStyles.length);
+
+  updateAvatar();
+}
+
+updateAvatar();
+
+let yettostart = true;
+let pin = "0";
+    function start()
+    {
+        yettostart = false;
+    }
+    
+
+    async function getVote(selection)
+    {
+        const vote = await fetch("http://localhost:8080/api/v1/quizzes/vote?code=" + pin + "&authkey=" + authnum + "&selection=" + selection, {
+            method: "GET",
+            headers: {
+                "Content-Type": "text/plain"
+            }
+        });
+
+
+        document.getElementById("main").classList.add("hidden");
+        document.getElementById("voted").classList.remove("hidden");
+    }
+
+    
+     async function host(username) {
+        const params = new URLSearchParams(window.location.search);
+        const quiz = params.get("quiz");
+        
+        const response = await fetch("http://localhost:8080/api/v1/quizzes/host", {
+            method: "POST",
+            headers: {
+                "Content-Type": "text/plain"
+            },
+            body: JSON.stringify({
+                name: quiz
+            })
+        });
+        
+        pin = await response.text();
+        
+
+        document.getElementById("pin").textContent = "PIN Code: " + pin;
+        document.getElementById("usernameselection").classList.add("hidden");
+        document.getElementById("lobby").hidden = false;
+
+        const color = avatar.color;
+        const eyes = avatar.eyes;
+        const mouth = avatar.mouth;
+        const hat = avatar.hat;
+
+        const auth = await fetch("http://localhost:8080/api/v1/quizzes/join", {
+            method: "POST",
+            headers: {
+                "Content-Type": "text/plain"
+            },
+            body: JSON.stringify({
+                code: pin,
+                username: username,
+                color: color,
+                eyes: eyes,
+                mouth: mouth,
+                hat: hat
+            })
+        });
+
+        authnum = await auth.text();
+
+        const plrdiv = document.createElement("div");
+        plrdiv.id = "plrdiv";
+
+        const usrdiv = document.createElement("div");
+        usrdiv.classList.add("user");
+
+        const nameh = document.createElement("h1");
+        nameh.classList.add("chibi");
+        nameh.textContent = username;
+
+
+        const svgNS = "http://www.w3.org/2000/svg";
+
+        const viewbox = document.createElementNS(svgNS, "svg");
+        viewbox.setAttribute("viewBox", "0 0 200 200");
+        viewbox.setAttribute("width", "200");
+        viewbox.setAttribute("height", "200");
+        
+        const head = document.createElementNS(svgNS, "circle");
+        head.setAttribute("cx", "100");
+        head.setAttribute("cy", "105");
+        head.setAttribute("r", "65");
+        head.setAttribute("fill", colors[color]);
+
+        const avhat = document.createElementNS(svgNS, "g");
+        avhat.innerHTML = hatStyles[hat];
+
+        const aveyes = document.createElementNS(svgNS, "g");
+        aveyes.innerHTML = eyeStyles[eyes];
+
+        const avmouth = document.createElementNS(svgNS, "g");
+        avmouth.innerHTML = mouthStyles[mouth];
+
+        viewbox.append(head);
+        viewbox.append(avhat);
+        viewbox.append(aveyes);
+        viewbox.append(avmouth);
+        usrdiv.append(viewbox);
+        usrdiv.append(nameh);
+        plrdiv.append(usrdiv);
+        document.getElementById("lobby").append(plrdiv);
+
+        while (yettostart)
+        {
+            await new Promise(resolve => setTimeout(resolve, 500));
+            const plrs = await fetch("http://localhost:8080/api/v1/quizzes/getMembers?code=" + pin, {
+                method: "GET",
+                headers: {
+                    "Content-Type": "application/json"
+                }
+            });
+
+            const pjson = await plrs.json();
+            
+            pjson.forEach(player => {
+                plrdiv.innerHTML = "";
+
+                const nusrdiv = document.createElement("div");
+                nusrdiv.classList.add("user");
+
+                const nnameh = document.createElement("h1");
+                nnameh.classList.add("chibi");
+                nnameh.textContent = player.name;
+
+                const nviewbox = document.createElementNS(svgNS, "svg");
+                nviewbox.setAttribute("viewBox", "0 0 200 200");
+                nviewbox.setAttribute("width", "200");
+                nviewbox.setAttribute("height", "200");
+                
+                const nhead = document.createElementNS(svgNS, "circle");
+                nhead.setAttribute("cx", "100");
+                nhead.setAttribute("cy", "105");
+                nhead.setAttribute("r", "65");
+                nhead.setAttribute("fill", colors[player.avatar.color]);
+
+                const navhat = document.createElementNS(svgNS, "g");
+                navhat.innerHTML = hatStyles[player.avatar.hat];
+
+                const naveyes = document.createElementNS(svgNS, "g");
+                naveyes.innerHTML = eyeStyles[player.avatar.eyes];
+
+                const navmouth = document.createElementNS(svgNS, "g");
+                navmouth.innerHTML = mouthStyles[player.avatar.mouth];
+
+                nviewbox.append(nhead);
+                nviewbox.append(navhat);
+                nviewbox.append(naveyes);
+                nviewbox.append(navmouth);
+                nusrdiv.append(nviewbox);
+                nusrdiv.append(nnameh);
+                plrdiv.append(nusrdiv);
+            });
+        }
+
+        document.getElementById("lobby").remove();
+
+        const startgame = await fetch("http://localhost:8080/api/v1/quizzes/start", {
+            method: "POST",
+            headers: {
+                "Content-Type": "text/plain"
+            },
+            body: JSON.stringify({
+                code: pin,
+                authkey: authnum
+            })
+        });
+
+        const questionsreq = await fetch("http://localhost:8080/api/v1/quizzes/getquestions?code=" + pin, {
+            method: "GET",
+            headers: {
+                "Content-Type": "application/json"
+            }
+        })
+
+        const questions = await questionsreq.json();
+        
+        for (const question of questions) {
+            document.getElementById("voted").classList.add("hidden");
+            document.getElementById("main").classList.remove("hidden");
+            document.getElementById("currentquestion").textContent = question.question;
+            for (let i = 1; i <= 4; i++) {
+                const button = document.getElementById(`answer${i}`);
+
+                button.style.display = i <= question.answers.length ? "" : "none";
+
+                if (i <= question.answers.length) {
+                    button.textContent = question.answers[i - 1];
+                }
+            }
+            await new Promise(resolve => setTimeout(resolve, 10000));
+        }
+
+        const stats = await fetch("http://localhost:8080/api/v1/quizzes/plrstats?code=" + pin + "&authkey=" + authnum, {
+            method: "GET",
+            headers: {
+                "Content-Type": "application/json"
+            }
+        });
+
+        const pointstats = await stats.json();
+        const points = pointstats.points;
+
+        document.getElementById("points").textContent = points;
+        document.getElementById("voted").classList.add("hidden");
+        document.getElementById("score").classList.remove("hidden");
+    }
+
+    document.getElementById("joinForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        
+        usr = document.getElementById("username");
+
+        host(usr.value);
+    });
+</script>

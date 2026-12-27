@@ -239,6 +239,12 @@ input {
         <h1>Good Job!</h1>
         <h2 class="smol">Keep this pace up, your scores will be shown at the end of the game.</h2>
    </div>
+
+   <div id="score" class="hidden">
+        <h2 class="smol">YOUR SCORE:</h2>
+        <h1 id="points"></h1>
+        <h1 class="chibi">Showing best scores in a moment...</h1>
+   </div>
 </body>
 </html>
 
@@ -437,7 +443,7 @@ let pin = "0";
 
         while (yettostart)
         {
-            await new Promise(resolve => setTimeout(resolve, 1000));
+            await new Promise(resolve => setTimeout(resolve, 500));
             const plrs = await fetch("http://localhost:8080/api/v1/quizzes/getMembers?code=" + pin, {
                 method: "GET",
                 headers: {
@@ -535,7 +541,9 @@ let pin = "0";
         const pointstats = await stats.json();
         const points = pointstats.points;
 
-        
+        document.getElementById("points").textContent = points;
+        document.getElementById("voted").classList.add("hidden");
+        document.getElementById("score").classList.remove("hidden");
     }
 
     document.getElementById("joinForm").addEventListener("submit", (e) => {
