@@ -452,9 +452,11 @@ let pin = "0";
             });
 
             const pjson = await plrs.json();
+
+            plrdiv.innerHTML = "";
             
             pjson.forEach(player => {
-                plrdiv.innerHTML = "";
+                
 
                 const nusrdiv = document.createElement("div");
                 nusrdiv.classList.add("user");
