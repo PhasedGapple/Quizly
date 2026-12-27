@@ -421,12 +421,12 @@ let pin = "0";
         plrdiv.append(usrdiv);
         document.getElementById("lobby").append(plrdiv);
 
-        while (await await fetch("http://localhost:8080/api/v1/quizzes/getMembers?code=" + pin, {
+        while (await (await fetch("http://localhost:8080/api/v1/quizzes/status?code=" + pin, {
                 method: "GET",
                 headers: {
                     "Content-Type": "application/json"
                 }
-            }).text() === "0")
+            })).text() === "0")
         {
             await new Promise(resolve => setTimeout(resolve, 500));
             const plrs = await fetch("http://localhost:8080/api/v1/quizzes/getMembers?code=" + pin, {
