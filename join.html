@@ -334,14 +334,7 @@ function randomAvatar() {
 
 updateAvatar();
 
-let yettostart = true;
 let pin = "0";
-    function start()
-    {
-        yettostart = false;
-    }
-    
-
     async function getVote(selection)
     {
         const vote = await fetch("http://localhost:8080/api/v1/quizzes/vote?code=" + pin + "&authkey=" + authnum + "&selection=" + selection, {
@@ -428,7 +421,12 @@ let pin = "0";
         plrdiv.append(usrdiv);
         document.getElementById("lobby").append(plrdiv);
 
-        while (yettostart)
+        while (await await fetch("http://localhost:8080/api/v1/quizzes/getMembers?code=" + pin, {
+                method: "GET",
+                headers: {
+                    "Content-Type": "application/json"
+                }
+            }).text() === "0")
         {
             await new Promise(resolve => setTimeout(resolve, 500));
             const plrs = await fetch("http://localhost:8080/api/v1/quizzes/getMembers?code=" + pin, {
@@ -441,7 +439,7 @@ let pin = "0";
             const pjson = await plrs.json();
 
             plrdiv.innerHTML = "";
-            
+
             pjson.forEach(player => {
                 
 
