@@ -359,7 +359,7 @@ let pin = "0";
 
     async function getVote(selection)
     {
-        const vote = await fetch("http://localhost:8080/api/v1/quizzes/vote?code=" + pin + "&authkey=" + authnum + "&selection=" + selection, {
+        const vote = await fetch("/api/v1/quizzes/vote?code=" + pin + "&authkey=" + authnum + "&selection=" + selection, {
             method: "GET",
             headers: {
                 "Content-Type": "text/plain"
@@ -398,7 +398,7 @@ let pin = "0";
         const mouth = avatar.mouth;
         const hat = avatar.hat;
 
-        const auth = await fetch("http://localhost:8080/api/v1/quizzes/join", {
+        const auth = await fetch("/api/v1/quizzes/join", {
             method: "POST",
             headers: {
                 "Content-Type": "text/plain"
@@ -460,7 +460,7 @@ let pin = "0";
         while (yettostart)
         {
             await new Promise(resolve => setTimeout(resolve, 500));
-            const plrs = await fetch("http://localhost:8080/api/v1/quizzes/getMembers?code=" + pin, {
+            const plrs = await fetch("/api/v1/quizzes/getMembers?code=" + pin, {
                 method: "GET",
                 headers: {
                     "Content-Type": "application/json"
@@ -513,7 +513,7 @@ let pin = "0";
 
         document.getElementById("lobby").remove();
 
-        const startgame = await fetch("http://localhost:8080/api/v1/quizzes/start", {
+        const startgame = await fetch("/api/v1/quizzes/start", {
             method: "POST",
             headers: {
                 "Content-Type": "text/plain"
@@ -524,7 +524,7 @@ let pin = "0";
             })
         });
 
-        const questionsreq = await fetch("http://localhost:8080/api/v1/quizzes/getquestions?code=" + pin, {
+        const questionsreq = await fetch("/api/v1/quizzes/getquestions?code=" + pin, {
             method: "GET",
             headers: {
                 "Content-Type": "application/json"
@@ -549,7 +549,7 @@ let pin = "0";
             await new Promise(resolve => setTimeout(resolve, 10000));
         }
 
-        const stats = await fetch("http://localhost:8080/api/v1/quizzes/plrstats?code=" + pin + "&authkey=" + authnum, {
+        const stats = await fetch("/api/v1/quizzes/plrstats?code=" + pin + "&authkey=" + authnum, {
             method: "GET",
             headers: {
                 "Content-Type": "application/json"
@@ -565,7 +565,7 @@ let pin = "0";
 
         await new Promise(resolve => setTimeout(resolve, 3000));
 
-        const leaderboard = await fetch("http://localhost:8080/api/v1/quizzes/leaderboard?code=" + pin, {
+        const leaderboard = await fetch("/api/v1/quizzes/leaderboard?code=" + pin, {
             method: "GET",
             headers: {
                 "Content-Type": "application/json"
