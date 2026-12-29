@@ -368,8 +368,22 @@ let pin = "0";
     
      async function host(username) {
         const params = new URLSearchParams(window.location.search);
+        const quiz = params.get("quiz");
         
-        pin = document.getElementById("pin").value
+        const response = await fetch("http://localhost:8080/api/v1/quizzes/host", {
+            method: "POST",
+            headers: {
+                "Content-Type": "text/plain"
+            },
+            body: JSON.stringify({
+                name: quiz
+            })
+        });
+        
+        pin = await response.text();
+        
+
+        document.getElementById("pin").textContent = "PIN Code: " + pin;
         document.getElementById("usernameselection").classList.add("hidden");
         document.getElementById("lobby").hidden = false;
 
@@ -498,7 +512,18 @@ let pin = "0";
 
         document.getElementById("lobby").remove();
 
-        const questionsreq = await fetch("/api/v1/quizzes/getquestions?code=" + pin, {
+        const startgame = await fetch("http://localhost:8080/api/v1/quizzes/start", {
+            method: "POST",
+            headers: {
+                "Content-Type": "text/plain"
+            },
+            body: JSON.stringify({
+                code: pin,
+                authkey: authnum
+            })
+        });
+
+        const questionsreq = await fetch("http://localhost:8080/api/v1/quizzes/getquestions?code=" + pin, {
             method: "GET",
             headers: {
                 "Content-Type": "application/json"
