@@ -1,0 +1,3 @@
+[submodule "QuizlyBackend"]
+	path = QuizlyBackend
+	url = https://github.com/PhasedGapple/QuizlyBackend.git
