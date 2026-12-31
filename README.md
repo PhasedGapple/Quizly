@@ -11,8 +11,11 @@ We made a magazine page. You can view it here or download the pdf called Quizly.
 - Multiplayer
 - Singleplayer
 - Custom Avatars
+- JSON Quiz Repository
 ## Building it yourself
-You need vcpkg (from microsoft) and a c++ compiler for the backend. Then install nlohmann/json and then feel free to compile it. Compiling it is different for every compiler, but i personally just opened the SLNX file in Visual Studio 2026 and then used the Compile button at the top of the IDE.
+You need vcpkg (from microsoft) and a c++ compiler for the backend. \
+Then install nlohmann/json and feel free to compile Quizly. \
+Compiling it is different for every compiler, but i personally just opened the SLNX file in Visual Studio 2026 and then used the Compile button at the top of the IDE.
 ## Adding a Quiz Entry
 Go to the extras/repos.json file in the backend and add to the repos file. Here is the format:
 ```
@@ -28,4 +31,10 @@ Go to the extras/repos.json file in the backend and add to the repos file. Here 
   ]
 }
 ```
-ID is just what the quiz should be identified as in the site and backend, name is the quiz name, description is self explanatory. img is the path of th image. and quiz question is the question, answers includes the answers (maximum 2 to 4). And correct basically means which of the answers is correct (it starts from 1, not 0 unlike C++ indexes).
+- ID is just what the quiz should be identified as in the site and backend
+-  ame is the quiz name
+-  description is self explanatory.
+- img is the path of th image
+- quiz question is the question
+- answers includes the answers (maximum 2 to 4)
+- correct basically means which of the answers is correct (it starts from 1, not 0 unlike C++ indexes).
